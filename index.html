@@ -87,6 +87,13 @@
   .preco .por{font-weight:700;color:var(--suave)}
   .preco .valor{font-family:"Baloo 2";font-weight:800;font-size:clamp(52px,10vw,74px);color:var(--verde2);line-height:1}
   .preco .valor small{font-size:.45em}
+  .preco .centavos{display:inline-block;margin-top:10px;background:#FFF3C4;color:#7a4b00;border:2px dashed #F5B400;
+                   border-radius:99px;padding:6px 16px;font-weight:800;font-size:15px}
+  .cta-meio{text-align:center;margin-top:30px}
+  .cta-meio .mini{margin-top:12px;font-size:14px;font-weight:700;color:var(--suave)}
+  .lista li.mais{border-bottom:0;margin-top:6px;padding:12px 14px 12px 40px;background:#FFF6E5;border-radius:12px;font-weight:700;color:#7a4b00}
+  .lista li.mais::before{content:"⭐";background:none;left:10px;top:11px}
+  .lista li.mais a{color:var(--laranja2)}
   .preco .obs{font-size:15px;color:var(--suave);font-weight:700}
 
   /* para quem */
@@ -220,6 +227,7 @@
       <div class="por">Kit completo por apenas</div>
       <div class="valor"><small>R$</small>10</div>
       <div class="obs">Pagamento único • sem mensalidade</div>
+      <div class="centavos">💡 Menos de 3 centavos por atividade</div>
     </div>
     <a class="btn" href="#planos">QUERO MEU KIT AGORA</a>
     <div class="selos"><span>⚡ Acesso imediato</span><span>🔒 Pagamento seguro</span><span>🛡️ 7 dias de garantia</span></div>
@@ -270,6 +278,7 @@
       <div class="pontos" aria-hidden="true"></div>
     </div>
     <p class="arraste">Arraste ou use as setas para ver mais exemplos</p>
+    <div class="cta-meio"><a class="btn" href="#planos">QUERO AS 421 ATIVIDADES</a><p class="mini">R$10 • pagamento único • acesso imediato</p></div>
   </div>
 </section>
 
@@ -286,6 +295,7 @@
       <div class="mod" style="background:#F5A300"><b>86</b><h3>Raciocínio e Atenção</h3><p>Labirintos, sequências, "qual é o diferente" e comparação.</p></div>
     </div>
     <p class="total">Total: 421 atividades prontas para imprimir</p>
+    <div class="cta-meio"><a class="btn" href="#planos">GARANTIR MEU KIT POR R$10</a><p class="mini">🛡️ 7 dias de garantia: se não gostar, devolvemos seu dinheiro</p></div>
   </div>
 </section>
 
@@ -340,18 +350,9 @@
           <li><b>421 atividades</b> em PDF prontas para imprimir</li>
           <li>5 módulos: coordenação, letras, números, formas e raciocínio</li>
           <li>Guia "Comece Aqui" e alinhamento à BNCC (1 a 5 anos)</li>
-          <li class="nao"><b>+142 atividades</b> em 3 módulos extras</li>
-          <li class="nao">Módulo Inclusão: TEA e TDAH</li>
-          <li class="nao">Módulo Inglês para os Pequenos</li>
-          <li class="nao">Módulo Pré-Alfabetização</li>
-          <li class="nao"><b>Bônus 1:</b> Apostila Cores e Formas</li>
-          <li class="nao"><b>Bônus 2:</b> Fichas de Avaliação e Observação</li>
-          <li class="nao"><b>Bônus 3:</b> Apostila Alfabeto Ilustrado</li>
-          <li class="nao"><b>Bônus 4:</b> Apostila Numerais 0 a 10</li>
-          <li class="nao"><b>Bônus 5:</b> Planner da Professora 2027</li>
-          <li class="nao"><b>Bônus 6:</b> Datas Comemorativas</li>
           <li>Acesso imediato e vitalício</li>
           <li>Garantia de 7 dias</li>
+          <li class="mais">Quer mais? O <a href="#premium-card">Kit Premium</a> tem +142 atividades e 6 bônus</li>
         </ul>
         <div class="valor"><small>R$</small>10</div>
         <p class="pag">Pagamento único</p>
@@ -359,7 +360,7 @@
       </div>
 
       <!-- PREMIUM -->
-      <div class="plano destaque">
+      <div class="plano destaque" id="premium-card">
         <span class="faixa">⭐ MAIS ESCOLHIDO • MELHOR CUSTO-BENEFÍCIO</span>
         <h3>Kit Premium</h3>
         <p class="desc">Tudo do Básico + módulos extras + bônus</p>
