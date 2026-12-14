@@ -21,6 +21,7 @@
 <script>
   const CHECKOUT_BASICO  = "https://pay.kiwify.com.br/OfQTnPg";
   const CHECKOUT_PREMIUM = "https://pay.kiwify.com.br/IFzaSL7";
+  const CHECKOUT_PREMIUM_POPUP = "https://pay.kiwify.com.br/cs2ic6g"; // oferta R$19,90 do pop-up (só aparece ao clicar no Básico)
   const SUPORTE = "";            // e-mail de suporte. Vazio = esconde o link de suporte.
   const META_PIXEL_ID = "1226388336727936";      // ID do Pixel da Meta (só números). Vazio = pixel desligado.
 </script>
@@ -211,6 +212,27 @@
   .fixo.on{transform:none}
   .fixo .btn{max-width:none;padding:14px;font-size:19px}
   @media (max-width:760px){.fixo{display:block}}
+  /* pop-up: Premium por R$19,90 ao clicar no Básico */
+  .pop{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(43,35,64,.62)}
+  .pop.on{display:flex}
+  .pop-box{position:relative;width:100%;max-width:440px;max-height:calc(100vh - 32px);overflow:auto;background:#fff;border-radius:22px;padding:26px 22px 20px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.35);animation:popin .25s ease-out}
+  @keyframes popin{from{transform:translateY(16px) scale(.97);opacity:0}to{transform:none;opacity:1}}
+  .pop-x{position:absolute;top:10px;right:10px;width:38px;height:38px;border:0;border-radius:50%;background:var(--creme2);color:var(--tinta);font-size:22px;line-height:38px;cursor:pointer}
+  .pop-tag{display:inline-block;background:var(--amarelo);color:var(--tinta);font:800 13px/1 "Baloo 2",sans-serif;letter-spacing:.04em;padding:7px 12px;border-radius:999px}
+  .pop h3{font-family:"Baloo 2",sans-serif;font-size:26px;line-height:1.15;color:var(--tinta);margin:12px 0 6px}
+  .pop h3 mark{background:none;color:var(--verde2)}
+  .pop p{color:var(--suave);font-size:15px;margin:0}
+  .pop img{width:100%;max-width:300px;margin:12px auto 4px;display:block;border-radius:12px}
+  .pop ul{list-style:none;margin:10px 0 0;padding:0;text-align:left;font-size:15px;color:var(--tinta)}
+  .pop li{padding:6px 0 6px 28px;position:relative;border-bottom:1px dashed #eee}
+  .pop li::before{content:"✓";position:absolute;left:4px;top:5px;color:var(--verde);font-weight:900}
+  .pop-preco{margin:14px 0 2px;font:800 44px/1 "Baloo 2",sans-serif;color:var(--tinta)}
+  .pop-preco small{font-size:20px}
+  .pop-de{font-size:14px;color:var(--suave)}
+  .pop .btn{display:block;width:100%;margin-top:14px;font-size:19px;padding:16px 12px}
+  .pop-nao{display:block;width:100%;margin-top:12px;background:none;border:0;color:var(--suave);font-size:14px;text-decoration:underline;cursor:pointer;padding:8px}
+  @media(prefers-reduced-motion:reduce){.pop-box{animation:none}}
+  @media(max-width:480px),(max-height:780px){.pop-box{padding:20px 16px 12px}.pop h3{font-size:21px;margin:10px 0 4px}.pop p{font-size:14px}.pop img{max-width:150px;margin:8px auto 0}.pop ul{margin-top:6px;font-size:14px}.pop li{padding:4px 0 4px 26px}.pop-preco{font-size:36px;margin-top:8px}.pop .btn{font-size:17px;padding:14px 10px;margin-top:10px}.pop-nao{margin-top:6px}}
 </style>
 </head>
 <body>
@@ -447,6 +469,24 @@
   </div>
 </footer>
 
+<div class="pop" id="pop" role="dialog" aria-modal="true" aria-labelledby="pop-tit" hidden>
+  <div class="pop-box">
+    <button type="button" class="pop-x" id="pop-x" aria-label="Fechar">×</button>
+    <span class="pop-tag">ESPERA! ANTES DE IR PRO PAGAMENTO</span>
+    <h3 id="pop-tit">Por só <mark>R$9,90 a mais</mark> você leva o Kit Premium completo</h3>
+    <p>Tudo do Básico + 3 módulos extras + 6 apostilas bônus.</p>
+    <picture><source srcset="img/premium.webp?v=4" type="image/webp"><img src="img/premium.png?v=4" alt="Kit Premium" width="2000" height="1561" loading="lazy"></picture>
+    <ul>
+      <li><b>421 atividades</b> do Básico</li>
+      <li><b>+142 atividades</b>: Inclusão TEA e TDAH, Inglês e Pré-Alfabetização</li>
+      <li><b>6 apostilas bônus</b>, incluindo o Planner da Professora 2027</li>
+    </ul>
+    <div class="pop-preco"><small>R$</small>19,90</div>
+    <p class="pop-de">Na página o Premium sai R$27. Clicando aqui, fica R$19,90.</p>
+    <a class="btn" id="pop-sim" href="#">SIM, QUERO O PREMIUM POR R$19,90</a>
+    <button type="button" class="pop-nao" id="pop-nao">Não, quero só o Básico de R$10</button>
+  </div>
+</div>
 <div class="fixo" id="fixo"><a class="btn" href="#planos">QUERO MEU KIT POR R$10</a></div>
 
 <script>
@@ -475,6 +515,30 @@
     fixo.classList.toggle("on", scrollY > 600 && !naPlanos);
   }
   addEventListener("scroll", atualiza, {passive:true}); atualiza();
+</script>
+<script>
+  // pop-up: ao clicar no Básico, oferece o Premium por R$19,90 (uma vez por visita)
+  (function(){
+    const pop=document.getElementById("pop"); if(!pop || !CHECKOUT_PREMIUM_POPUP) return;
+    const sim=document.getElementById("pop-sim"), nao=document.getElementById("pop-nao"), x=document.getElementById("pop-x");
+    let destinoBasico="", ultimoFoco=null;
+    sim.href=comUtm(CHECKOUT_PREMIUM_POPUP);
+    function ev(nome){ if(window.fbq) fbq('trackCustom', nome); }
+    function abre(url){ destinoBasico=url; ultimoFoco=document.activeElement; pop.hidden=false; pop.classList.add("on"); document.body.style.overflow="hidden"; sim.focus(); ev("PopupPremiumVisto"); try{sessionStorage.setItem("popPremium","1")}catch(e){} }
+    function fecha(){ pop.classList.remove("on"); pop.hidden=true; document.body.style.overflow=""; if(ultimoFoco) ultimoFoco.focus(); }
+    document.querySelectorAll('[data-checkout="basico"]').forEach(a=>{
+      a.addEventListener("click", e=>{
+        let visto=false; try{visto=sessionStorage.getItem("popPremium")==="1"}catch(err){}
+        if(visto) return;            // já viu o pop-up nesta visita: vai direto pro Básico
+        e.preventDefault(); abre(a.href);
+      });
+    });
+    sim.addEventListener("click", ()=>ev("PopupPremiumAceito"));
+    nao.addEventListener("click", ()=>{ ev("PopupPremiumRecusado"); location.href=destinoBasico; });
+    x.addEventListener("click", fecha);
+    pop.addEventListener("click", e=>{ if(e.target===pop) fecha(); });
+    addEventListener("keydown", e=>{ if(e.key==="Escape" && pop.classList.contains("on")) fecha(); });
+  })();
 </script>
 <script>
 /* carrosséis (exemplos e bônus): setas, pontinhos e troca automática (para quando a pessoa mexe) */
